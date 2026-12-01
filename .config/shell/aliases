@@ -49,7 +49,7 @@ alias sr='screen -r'
 # Tmux
 alias tmn='tmux new-session -s'
 alias tma='tmux attach -t'
-alias tmk='tmux -killsession -t'
+alias tmk='tmux killsession -t'
 alias tml='tmux list-session'
 
 ## Use only 'extract' for most of your compressed files. ##
