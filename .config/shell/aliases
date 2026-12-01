@@ -181,3 +181,10 @@ alias suspend='systemctl suspend'
 alias hibernate='systemctl hibernate'
 alias defrag='sudo e4defrag -vc '"$1"''
 alias sysinf='cat /etc/os-release'
+
+# SSH
+alias sshh='ssh homelab'
+alias sshp='ssh pi'
+
+# Tailscale
+alias tss='tailscale status'
