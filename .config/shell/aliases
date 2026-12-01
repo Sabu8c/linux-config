@@ -51,3 +51,133 @@ alias tmn='tmux new-session -s'
 alias tma='tmux attach -t'
 alias tmk='tmux -killsession -t'
 alias tml='tmux list-session'
+
+## Use only 'extract' for most of your compressed files. ##
+extract () {
+   if [ -f "$1" ] ; then
+       case "$1" in
+           *.tar.bz2)   tar xvjf "$1"    ;;
+           *.tar.gz)    tar xvzf "$1"    ;;
+           *.bz2)       bunzip2 "$1"     ;;
+           *.rar)       unrar x "$1"     ;;
+           *.gz)        gunzip "$1"      ;;
+           *.tar)       tar xvf "$1"     ;;
+           *.tbz2)      tar xvjf "$1"    ;;
+           *.tgz)       tar xvzf "$1"    ;;
+           *.zip)       unzip "$1"       ;;
+           *.Z)         uncompress "$1"  ;;
+           *.7z)        7z x "$1"        ;;
+           *)           echo "do not know how to extract $1 ..." ;;
+       esac 
+   else 
+       echo "$1 is not a valid file, or has spaces in it!"
+   fi 
+ } 
+
+
+# do not write again ~/...
+alias cdDesktop='cd ~/Desktop/'
+alias cdDocuments='cd ~/Documents/'
+alias cdDownloads='cd ~/Downloads/'
+alias cdTrash='cd ~/.local/share/Trash/'
+
+alias cddesktop='cd ~/Desktop/'
+alias cddocuments='cd ~/Documents/'
+alias cddownloads='cd ~/Downloads/'
+alias cdtrash='cd ~/.local/share/Trash/'
+
+# Git
+alias gts='git status'
+alias gta='git add -A'
+alias gtm='git commit -m '''
+alias gtam='git commit -a -m '''
+gtt() {
+	git tag "$1" -m "$2"
+}
+alias gtps='git push'
+alias gps='git push'
+alias gpl='git pull'
+alias gtpl='git pull'
+alias gtp+='git push'
+alias gtp-='git pull'
+alias gtl='git log --color --graph --pretty=format:"%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset" --abbrev-commit --'
+alias gtshow='git show'
+alias gtstash='git stash'
+alias gtinit='git init'
+
+#Create GitHub repository from terminal using GitHub API, with curl
+gtcreate () {
+    cancel=false
+    unset email
+    unset name
+    unset description
+
+    echo "We will create a GitHub repository from scratch' you will need to have installed 'curl' and 'git'. "
+    echo 
+
+    while [ -z "$email" ]; do
+        read -p 'Username or email address of your Github account: ' email
+    done
+    while [ -z "$name" ]; do
+        read -p 'Name of the new repository: ' name
+    done
+    while [ -z "$description" ]; do
+        read -p 'Description of the new repository: ' description
+    done
+
+    read -p "Do you wish to make the repository private?[Yy/Nn]: " yn
+    case $yn in
+    [Yy]* )
+        curl -u "$email" https://api.github.com/user/repos -d '{"name":"'"$name"'","private":"true","description":"'"$description"'"}'
+        ;;
+    [Nn]* )
+        curl -u "$email" https://api.github.com/user/repos -d '{"name":"'"$name"'","description":"'"$description"'"}'
+        ;;
+    * ) echo 'Please answer yes or no. Your installation will be aborted. Try again'
+        cancel=true
+        ;;
+    esac
+
+    #creating local folder and initializing git
+    if [ $cancel == false ]; then
+    	mkdir -pv "$name"
+    	if cd "$name"; then echo "Ok"; else echo "Fail when executing cd $name" exit; fi
+    	git init
+    fi
+}
+
+##	COUNT LINES	##
+clines () { 
+	if [ -z "$1" ]; then
+		echo 'At least give one file type by parameter'
+	elif  [ -z "$2" ]; then
+		find -type f -name "*.$1" -o -name "*.$2" | xargs wc -l | sort -n
+	elif  [ -z "$3" ]; then
+		find -type f -name "*.$1" -o -name "*.$2" -o -name "*.$3" | xargs wc -l | sort -n
+	elif  [ -z "$4" ]; then
+		find -type f -name "*.$1" -o -name "*.$2" -o -name "*.$3" -o -name "*.$4" | xargs wc -l | sort -n
+	elif  [ -z "$5" ]; then
+		find -type f -name "*.$1" -o -name "*.$2" -o -name "*.$3" -o -name "*.$4" -o -name "*.$5" | xargs wc -l | sort -n
+	fi
+} 
+
+
+alias temp='sensors'
+alias ram='free -h'
+
+#Extra linux commands
+alias mkdir='mkdir -pv'
+alias ping='time ping -c 7'
+alias rm='rm -v'
+alias mv='mv -v'
+alias calc='bc -l'
+alias rmr='rm -R'
+
+# might fix some sudo + alias problems
+alias sudo='sudo '
+
+# An alias to save some milliseconds of your time :)
+alias suspend='systemctl suspend'
+alias hibernate='systemctl hibernate'
+alias defrag='sudo e4defrag -vc '"$1"''
+alias sysinf='cat /etc/os-release'
