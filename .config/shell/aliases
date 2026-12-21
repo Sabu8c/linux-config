@@ -116,16 +116,16 @@ gtcreate () {
     echo 
 
     while [ -z "$email" ]; do
-        read -p 'Username or email address of your Github account: ' email
+        printf 'Username or email address of your Github account: '; read -r email
     done
     while [ -z "$name" ]; do
-        read -p 'Name of the new repository: ' name
+        printf 'Name of the new repository: '; read -r name
     done
     while [ -z "$description" ]; do
-        read -p 'Description of the new repository: ' description
+        printf 'Description of the new repository: '; read -r description
     done
 
-    read -p "Do you wish to make the repository private?[Yy/Nn]: " yn
+    printf "Do you wish to make the repository private?[Yy/Nn]: "; read -r yn
     case $yn in
     [Yy]* )
         curl -u "$email" https://api.github.com/user/repos -d '{"name":"'"$name"'","private":"true","description":"'"$description"'"}'
@@ -139,7 +139,7 @@ gtcreate () {
     esac
 
     #creating local folder and initializing git
-    if [ $cancel == false ]; then
+    if [ "$cancel" = false ]; then
     	mkdir -pv "$name"
     	if cd "$name"; then echo "Ok"; else echo "Fail when executing cd $name" exit; fi
     	git init
