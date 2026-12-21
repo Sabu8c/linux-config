@@ -1,4 +1,11 @@
 # .zshrc
+#
+# Packages needed on a new machine:
+#   Fedora: sudo dnf install zsh zsh-autosuggestions zsh-syntax-highlighting fzf zoxide git
+#   Debian/Ubuntu: sudo apt install zsh zsh-autosuggestions zsh-syntax-highlighting fzf zoxide git
+# Then make zsh the default shell and log out/in:
+#   chsh -s "$(which zsh)"
+# Font with the ❯ symbol: JetBrains Mono (or any Nerd Font)
 
 # ---- PATH (same as .bashrc) ----
 typeset -U path            # no duplicate PATH entries
