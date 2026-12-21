@@ -38,15 +38,44 @@ zle -N down-line-or-beginning-search
 bindkey '^[[A' up-line-or-beginning-search
 bindkey '^[[B' down-line-or-beginning-search
 
-# ---- Prompt: [user@host dir]$ with git branch ----
+# ---- Prompt: user@host dir (branch) % ----
+# Branch is shown only when it's not main/master
 autoload -Uz vcs_info
-precmd() { vcs_info }
-zstyle ':vcs_info:git:*' formats ' %F{yellow}(%b)%f'
+zstyle ':vcs_info:git:*' formats '%b'
+precmd() {
+  vcs_info
+  case $vcs_info_msg_0_ in
+    ''|main|master) git_branch='' ;;
+    *) git_branch=" %F{yellow}(${vcs_info_msg_0_})%f" ;;
+  esac
+}
 setopt PROMPT_SUBST
-PROMPT='[%F{green}%n@%m%f %F{blue}%1~%f${vcs_info_msg_0_}]%# '
+PROMPT='%F{green}%n@%m%f %F{blue}%1~%f${git_branch} %(!.#.❯) '
 
 # ---- Shared aliases (same file bash uses) ----
 [ -f ~/.config/shell/aliases ] && source ~/.config/shell/aliases
+
+# ---- fzf: Ctrl+R fuzzy history, Ctrl+T fuzzy file picker, Alt+C fuzzy cd ----
+if command -v fzf >/dev/null; then
+  source <(fzf --zsh)
+fi
+
+# ---- zoxide: "z doc" jumps to your most-used matching folder, "zi" picks with fzf ----
+if command -v zoxide >/dev/null; then
+  eval "$(zoxide init zsh)"
+fi
+
+# ---- Esc Esc: put sudo in front of the current (or last) command ----
+sudo-command-line() {
+  [[ -z $BUFFER ]] && LBUFFER="$(fc -ln -1)"
+  if [[ $BUFFER == sudo\ * ]]; then
+    LBUFFER="${LBUFFER#sudo }"
+  else
+    LBUFFER="sudo $LBUFFER"
+  fi
+}
+zle -N sudo-command-line
+bindkey '\e\e' sudo-command-line
 
 # ---- Plugins (keep syntax-highlighting last) ----
 source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
