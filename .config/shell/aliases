@@ -184,7 +184,8 @@ alias sysinf='cat /etc/os-release'
 
 # SSH
 alias sshh='ssh homelab'
-alias sshp='ssh pi'
+alias sshpi='ssh pi'
+alias sshp='ssh proxmox'
 
 # Tailscale
 alias tss='tailscale status'
