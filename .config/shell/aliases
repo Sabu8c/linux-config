@@ -187,5 +187,7 @@ alias sshh='ssh homelab'
 alias sshpi='ssh pi'
 alias sshp='ssh proxmox'
 
+alias ssh-auth='eval "$(ssh-agent -s)" && ssh-add ~/.ssh/id_ed25519'
+
 # Tailscale
 alias tss='tailscale status'
